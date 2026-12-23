@@ -2,7 +2,8 @@ name: Update stats
 
 on:
   schedule:
-    - cron: '23 13 * * *' # every day at 5:23 am in Las Vegas (6:23 in summer)
+    - cron: '7 0 * * *' # every day at 12:07 am in Las Vegas
+      timezone: 'America/Los_Angeles'
   push:
     branches: [main]
     paths: ['scripts/**', '.github/workflows/stats.yml']
