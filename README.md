@@ -88,14 +88,7 @@ There's also [my portfolio](https://github.com/tonytyper/portfolio), which opens
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="stats/skyline-dark.svg">
-    <img src="stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution. A window-cleaning drone flies over and lights up each tower">
-  </picture>
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="stats/clock-dark.svg">
-    <img src="stats/clock-light.svg" width="100%" alt="A 24-hour dial and a bar for each weekday, showing when I commit">
+    <img src="stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution, lit up by a window-cleaning drone. Next to it, my lines of code, files changed and commits for the year">
   </picture>
 </p>
 

@@ -52,7 +52,7 @@ export function contributionsCard({ total, weeks, current, longest, active }, th
     everyOtherMonth(weeks).map((m) => text(m.name, x(m.week), base + 26, 15, theme.soft)),
   ];
   const title = `${counters.map((c) => c.join(' ')).join('; ')}. Busiest week: ${peak}.`;
-  return panel(326, title, theme, css, body);
+  return panel(326, title, theme, css, [{ x: 0, width: W, body }]);
 }
 
 /** Every other month, with the first week that starts in it. */
@@ -64,16 +64,64 @@ function everyOtherMonth(weeks) {
     .filter((_, k) => k % 2 === 0);
 }
 
+/** Two cards side by side: the skyline, and the code behind it. */
+export function cityCard(year, code, theme) {
+  const skyline = drawSkyline(year, theme, 598);
+  const numbers = drawNumbers(code, theme, 610, W - 610);
+  return panel(292, `${skyline.title} ${numbers.title}`, theme, skyline.css + numbers.css, [
+    { x: 0, width: 598, body: skyline.body },
+    { x: 610, width: W - 610, body: numbers.body },
+  ]);
+}
+
+/** Lines, files and commits. Each digit rolls into place like an odometer. */
+function drawNumbers({ lines, files, commits }, theme, x, w) {
+  const size = 40;
+  const left = x + 28;
+  const rows = [
+    [lines, `${plural(lines, 'line')} of code`, theme.accent],
+    [files, `${plural(files, 'file')} changed`, theme.ink],
+    [commits, plural(commits, 'commit'), theme.ink],
+  ];
+  const css = `
+.roll { animation: roll 1.6s cubic-bezier(.2, .7, .1, 1) backwards }
+@keyframes roll { from { transform: translateY(var(--up)) } }`;
+
+  const body = rows.map(([value, label, color], row) => {
+    const y = 66 + row * 88;
+    let at = left;
+    const digits = [...value.toLocaleString('en-US')].map((ch, i) => {
+      const cell = width(ch, size, 'number');
+      const middle = at + cell / 2;
+      at += cell;
+      if (ch === ',') return text(ch, middle, y, size, color, { font: 'number', anchor: 'middle' });
+      // The digits it passes on the way sit above it, out of sight.
+      const passed = Array.from({ length: Number(ch) + 1 }, (_, d) =>
+        text(String(d), middle, y - (Number(ch) - d) * 44, size, color, { font: 'number', anchor: 'middle' }),
+      );
+      return `<g class="roll" style="--up:${Number(ch) * 44}px;animation-delay:${row * 200 + i * 90}ms">${passed.join('')}</g>`;
+    });
+    return [
+      row ? `<path d="M${left} ${y - 52}H${x + w - 28}" stroke="${theme.edge}"/>` : '',
+      `<clipPath id="row${row}"><rect x="${x}" y="${y - 34}" width="${w}" height="40"/></clipPath>`,
+      `<g clip-path="url(#row${row})">${digits.join('')}</g>`,
+      text(label, left, y + 23, 15, theme.soft),
+    ].join('\n');
+  });
+  return { css, body, title: `${rows.map(([v, l]) => `${v.toLocaleString('en-US')} ${l}`).join(', ')}.` };
+}
+
 /** The year as a city: a tower per day and a floor per contribution. A drone lights it up as it passes. */
-export function skylineCard({ weeks }, theme) {
+function drawSkyline({ weeks }, theme, w) {
+  const pad = 28;
   const days = weeks.flat();
   const tallest = days.reduce((a, b) => (b.count > a.count ? b : a));
   const floor = Math.min(5, 90 / (tallest.count || 1));
 
   // Weeks step right and slightly down, weekdays step left and down, floors go up.
-  const right = [(W - 2 * PAD - 42) / weeks.length, 2.2];
-  const down = [-6, 5];
-  const at = (week, day, up = 0) => [PAD + 42 + week * right[0] + day * down[0], 128 + week * right[1] + day * down[1] - up];
+  const right = [(w - 2 * pad - 35) / weeks.length, 2];
+  const down = [-5, 4.6];
+  const at = (week, day, up = 0) => [pad + 35 + week * right[0] + day * down[0], 124 + week * right[1] + day * down[1] - up];
   const gap = 0.12; // the street around each tower
 
   const loop = 24; // seconds for one flight
@@ -120,7 +168,7 @@ export function skylineCard({ weeks }, theme) {
 @keyframes fly {
 0% { ${move([-60, first[1]])} }
 ${flight.map((p, i) => `${passes(i).toFixed(1)}% { ${move(p)} }`).join('\n')}
-92%, 100% { ${move([W + 60, last[1] - 30])} }
+92%, 100% { ${move([w + 60, last[1] - 30])} }
 }
 ${weeks
   .map((w, i) => [i, passes(i), w.some((d) => d.count)])
@@ -140,8 +188,8 @@ ${weeks
   const best = `${tallest.count} on ${date(tallest.date, { month: 'short', day: 'numeric' })}`;
   const body = [
     `<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${theme.window}" stop-opacity=".6"/><stop offset="1" stop-color="${theme.window}" stop-opacity="0"/></linearGradient>`,
-    text('One floor per contribution', W - PAD, 46, 16, theme.ink, { anchor: 'end' }),
-    text(`Tallest tower: ${best}`, W - PAD, 70, 15, theme.soft, { anchor: 'end' }),
+    text('One floor per contribution', w - pad, 40, 15, theme.ink, { anchor: 'end' }),
+    text(`Tallest tower: ${best}`, w - pad, 62, 15, theme.soft, { anchor: 'end' }),
     `<path d="${plots.join('')}" fill="${theme.ground}"/>`,
     weeks.map((w, i) => w.map((d, day) => (d.count ? tower(i, day, d.count) : '')).join('')),
     drone,
@@ -150,67 +198,7 @@ ${weeks
       return text(m.name, x - 4, y + 22, 15, theme.soft);
     }),
   ];
-  return panel(304, `The past year as a city, with one floor per contribution. Tallest tower: ${best}.`, theme, css, body);
-}
-
-/** When the commits happen: a 24 hour dial and a bar for each weekday. */
-export function clockCard({ hours, weekdays }, theme) {
-  const [cx, cy, inner, outer] = [212, 154, 34, 112];
-  const max = Math.max(...hours);
-  const total = hours.reduce((a, b) => a + b, 0);
-  const point = (hour, r) => {
-    const a = (hour / 24) * 2 * Math.PI;
-    return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
-  };
-  const turn = 16; // seconds for the hand to go around
-
-  const wedge = (hour) => {
-    if (!hours[hour]) return '';
-    const r = inner + (hours[hour] / max) * (outer - inner);
-    const [a, b, c, d] = [point(hour + 0.06, inner), point(hour + 0.06, r), point(hour + 0.94, r), point(hour + 0.94, inner)].map((p) => p.map(n).join(' '));
-    const path = `M${a}L${b}A${n(r)} ${n(r)} 0 0 1 ${c}L${d}A${inner} ${inner} 0 0 0 ${a}Z`;
-    return `<path class="hour" style="animation-delay:${n((hour / 24) * turn - turn)}s" d="${path}"/>`;
-  };
-
-  // The five hours in a row with the most commits.
-  const five = hours.map((_, start) => [0, 1, 2, 3, 4].reduce((sum, k) => sum + hours[(start + k) % 24], 0));
-  const start = five.indexOf(Math.max(...five));
-  const clock = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`;
-  const share = `${Math.round((five[start] / total) * 100)}%`;
-  const when = `of my commits land between ${clock(start)} and ${clock((start + 5) % 24)}`;
-
-  const left = 400;
-  const step = (W - PAD - left) / 7;
-  const most = Math.max(...weekdays);
-  const css = `
-.hour { opacity: .85; animation: hit ${turn}s linear infinite }
-.hand { transform-origin: ${cx}px ${cy}px; animation: turn ${turn}s linear infinite }
-.bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .9s ease-out backwards }
-@keyframes hit { 0% { opacity: 1 } 45%, 99% { opacity: .6 } 100% { opacity: 1 } }
-@keyframes turn { to { transform: rotate(360deg) } }
-@keyframes grow { from { transform: scaleY(0) } }`;
-
-  const body = [
-    `<g fill="none" stroke="${theme.soft}" stroke-opacity=".25">${[inner, (inner + outer) / 2, outer].map((r) => `<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('')}</g>`,
-    `<g fill="${theme.accent}">${hours.map((_, h) => wedge(h)).join('')}</g>`,
-    `<g class="hand"><path d="M${cx} ${cy}V${cy - outer - 5}" stroke="${theme.ink}" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="4" fill="${theme.ink}"/>`,
-    text('12 am', cx, cy - outer - 14, 15, theme.soft, { anchor: 'middle' }),
-    text('6 am', cx + outer + 14, cy + 5, 15, theme.soft),
-    text('noon', cx, cy + outer + 25, 15, theme.soft, { anchor: 'middle' }),
-    text('6 pm', cx - outer - 14, cy + 5, 15, theme.soft, { anchor: 'end' }),
-    text(share, left, 82, 50, theme.accent, { font: 'number' }),
-    text(when, left, 110, 15, theme.soft),
-    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((name, i) => {
-      const tall = (weekdays[i] / most) * 90;
-      const x = left + i * step;
-      const middle = x + (step - 14) / 2;
-      return [
-        `<rect class="bar" style="animation-delay:${i * 90}ms" x="${n(x)}" y="${n(246 - tall)}" width="${n(step - 14)}" height="${n(tall)}" rx="3" fill="${weekdays[i] === most ? theme.accent : theme.langs[5]}"/>`,
-        text(name, middle, 268, 15, theme.soft, { anchor: 'middle' }),
-      ].join('');
-    }),
-  ];
-  return panel(306, `When I commit: ${share} ${when}.`, theme, css, body);
+  return { css, body, title: `The past year as a city, with one floor per contribution. Tallest tower: ${best}.` };
 }
 
 /** Share of code by language, as one bar that fills in from the left. */
@@ -247,5 +235,5 @@ export function languagesCard(langs, theme) {
     `<g clip-path="url(#bar)"><rect class="shine" x="0" y="30" width="140" height="16" fill="url(#s)"/></g>`,
     legend,
   ];
-  return panel(104, `Languages in my pinned repos: ${labels.join(', ')}`, theme, css, body);
+  return panel(104, `Languages in my pinned repos: ${labels.join(', ')}`, theme, css, [{ x: 0, width: W, body }]);
 }

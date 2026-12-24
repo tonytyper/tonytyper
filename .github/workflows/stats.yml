@@ -26,6 +26,7 @@ jobs:
         run: node scripts/stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }} # read-only, so private repos count too
 
       - name: Commit them if they changed
         run: |

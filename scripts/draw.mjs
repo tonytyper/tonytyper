@@ -43,20 +43,24 @@ export function text(str, x, y, size, fill, { font = 'label', anchor = 'start' }
   return `<g fill="${fill}" transform="translate(${n(left)} ${n(y)}) scale(${s.toFixed(4)} ${(-s).toFixed(4)})">${paths.join('')}</g>`;
 }
 
-/** The card every chart sits on. Without its animations, each chart shows its finished state. */
-export function panel(height, title, theme, css, body) {
+/**
+ * The cards a chart sits on, side by side if there are several. Each is { x, width, body }.
+ * Without its animations, each chart shows its finished state.
+ */
+export function panel(height, title, theme, css, cards) {
+  const card = ({ x, width: w, body }, i) => `<clipPath id="card${i}"><rect x="${x}" width="${w}" height="${height}" rx="10"/></clipPath>
+<g clip-path="url(#card${i})">
+<rect x="${x}" width="${w}" height="${height}" fill="${theme.bg}"/>
+${body.flat().join('\n')}
+</g>
+<rect x="${x + 0.5}" y=".5" width="${w - 1}" height="${height - 1}" rx="9.5" fill="none" stroke="${theme.edge}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" width="${W}" height="${height}" role="img" aria-label="${title}">
 <title>${title}</title>
 <style>
 ${css.trim()}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 </style>
-<clipPath id="card"><rect width="${W}" height="${height}" rx="10"/></clipPath>
-<g clip-path="url(#card)">
-<rect width="${W}" height="${height}" fill="${theme.bg}"/>
-${body.flat().join('\n')}
-</g>
-<rect x=".5" y=".5" width="${W - 1}" height="${height - 1}" rx="9.5" fill="none" stroke="${theme.edge}"/>
+${cards.map(card).join('\n')}
 </svg>
 `;
 }
