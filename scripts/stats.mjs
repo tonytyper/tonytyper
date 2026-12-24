@@ -82,6 +82,9 @@ function contributions({ totalContributions, weeks }) {
   return { total: totalContributions, weeks: byWeek, current, longest, active: days.filter((d) => d.count).length };
 }
 
+// Websites I built or help build that are live now. Add new ones here.
+const sites = ['gagamba.co', 'ocharsoap.co', 'asaofunlv.com', 'tonytonoyan.com'];
+
 // Lockfiles, data, docs and images aren't code, so only these kinds of file count.
 const code = /\.(tsx?|mts|jsx?|mjs|cjs|py|css|scss|html|glsl|frag|vert|sql|sh|c|h|cpp|hpp|java|asm)$/;
 const notMine = /(^|\/)(node_modules|vendor|dist|build)\//;
@@ -113,13 +116,12 @@ async function myCommits({ nameWithOwner, isPrivate }, author, since) {
   return mine;
 }
 
-/** My commits this past year in every repo, with the lines I added and the files I touched. */
+/** My commits this past year in every repo, and the lines of code they added. */
 async function codeWritten() {
   const { user } = await ask(reposQuery, { login }, myToken);
   const { startedAt, commitContributionsByRepository } = user.contributionsCollection;
   const repos = commitContributionsByRepository.map((c) => c.repository);
   const commits = new Set();
-  const files = new Set();
   let lines = 0;
   let skipped = 0;
   const folder = await mkdtemp(join(tmpdir(), 'stats-'));
@@ -147,13 +149,12 @@ async function codeWritten() {
       const file = path.replace(/\{.*? => (.*?)\}/, '$1').replace(/^.* => /, '').replace('//', '/');
       if (added === '-' || Number(added) + Number(removed) === 0 || !code.test(file) || notMine.test(file)) continue;
       lines += Number(added);
-      files.add(`${nameWithOwner}/${file}`);
     }
   }
   const hidden = repos.filter((r) => r.isPrivate).length;
   console.log(`Counted ${repos.length - hidden} public and ${hidden - skipped} private repos.`);
   if (skipped) console.log(`Skipped ${skipped} private because STATS_TOKEN can't read them.`);
-  return { lines, files: files.size, commits: commits.size };
+  return { lines, commits: commits.size };
 }
 
 /** Share of code by language across the pinned repos, largest first, leaving out anything under 1%. */
@@ -173,13 +174,13 @@ function languageShares(repos) {
 
 const { user } = await ask(profileQuery, { login });
 const year = contributions(user.contributionsCollection.contributionCalendar);
-const written = await codeWritten();
+const numbers = { ...(await codeWritten()), sites: sites.length };
 const langs = languageShares(user.pinnedItems.nodes);
 
 await mkdir(out, { recursive: true });
 for (const [name, theme] of Object.entries(themes)) {
   const save = (file, svg) => writeFile(new URL(`${file}-${name}.svg`, out), svg);
   await save('contributions', contributionsCard(year, theme));
-  await save('skyline', cityCard(year, written, theme));
+  await save('skyline', cityCard(year, numbers, theme));
   if (langs.length) await save('languages', languagesCard(langs, theme));
 }

@@ -88,7 +88,7 @@ There's also [my portfolio](https://github.com/tonytyper/portfolio), which opens
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="stats/skyline-dark.svg">
-    <img src="stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution, lit up by a window-cleaning drone. Next to it, my lines of code, files changed and commits for the year">
+    <img src="stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution, lit up by a window-cleaning drone. Next to it, my lines of code and commits for the year, and how many of my websites are live">
   </picture>
 </p>
 

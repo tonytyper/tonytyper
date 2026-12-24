@@ -74,14 +74,14 @@ export function cityCard(year, code, theme) {
   ]);
 }
 
-/** Lines, files and commits. Each digit rolls into place like an odometer. */
-function drawNumbers({ lines, files, commits }, theme, x, w) {
+/** Lines of code, commits and live websites. Each digit rolls into place like an odometer. */
+function drawNumbers({ lines, commits, sites }, theme, x, w) {
   const size = 40;
   const left = x + 28;
   const rows = [
     [lines, `${plural(lines, 'line')} of code`, theme.accent],
-    [files, `${plural(files, 'file')} changed`, theme.ink],
     [commits, plural(commits, 'commit'), theme.ink],
+    [sites, `${plural(sites, 'website')} live now`, theme.ink],
   ];
   const css = `
 .roll { animation: roll 1.6s cubic-bezier(.2, .7, .1, 1) backwards }
