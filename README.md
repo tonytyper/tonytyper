@@ -5,12 +5,16 @@
   </picture>
 </a>
 
-<h2>
+<img src="assets/tony.webp" align="right" width="26%" alt="Portrait of Tony, smiling, with big curly brown hair and a black button-up shirt">
+
+<h3>
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hello-small-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/hello-small-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/hello-dark.svg">
-    <img src="assets/hello-light.svg" width="282" alt="hey, i'm tony">
+    <img src="assets/hello-light.svg" alt="hey, i'm tony">
   </picture>
-</h2>
+</h3>
 
 I study computer science at UNLV (class of 2028) and co-founded [Gagamba UAS](https://www.gagamba.co), a startup building drones that clean high-rise windows, where I lead the software team. When I have a second, I build websites and computer vision pipelines, and help run the online store for my family's soap business.
 
