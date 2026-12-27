@@ -6,7 +6,7 @@ on:
       timezone: 'America/Los_Angeles'
   push:
     branches: [main]
-    paths: ['scripts/**', '.github/workflows/stats.yml']
+    paths: ['scripts/**', 'assets/**', '.github/workflows/stats.yml']
   workflow_dispatch: # adds a "Run workflow" button in the Actions tab
 
 permissions:
@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the last step looks up when the images last changed
 
       - uses: actions/setup-node@v7
         with:
@@ -30,9 +32,25 @@ jobs:
 
       - name: Commit them if they changed
         run: |
-          git add stats
-          git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stats
+          git diff --cached --quiet && exit 0
           git commit -m 'updated the stats'
+          git push
+
+      # GitHub serves a README's own images from raw.githubusercontent.com, which often answers
+      # "503 Backend.max_conn reached" and leaves them broken. The README loads them from the
+      # jsDelivr CDN instead, at an exact commit so nobody sees an old cached chart. This moves it
+      # to the newest commit, but only once every image there has loaded.
+      - name: Point the README at the newest images
+        run: |
+          cdn=https://cdn.jsdelivr.net/gh/tonytyper/tonytyper
+          sha=$(git log -1 --format=%H -- assets stats)
+          sed -i -E "s#$cdn@[0-9a-f]+#$cdn@$sha#g" README.md
+          git diff --quiet README.md && exit 0
+          for url in $(grep -oE "$cdn@[^\"]+" README.md | sort -u); do
+            curl -fsS --retry 5 --retry-all-errors -o /dev/null "$url"
+          done
+          git commit -m 'updated the image links' README.md
           git push
