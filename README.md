@@ -1,18 +1,18 @@
 <a href="https://tonytonoyan.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/header-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/header-light.svg" width="100%" alt="narek (tony) tonoyan, full-stack and AI engineer in Las Vegas, NV, beside a topographic map of Nevada">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/header-dark.svg">
+    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/header-light.svg" width="100%" alt="narek (tony) tonoyan, full-stack and AI engineer in Las Vegas, NV, beside a topographic map of Nevada">
   </picture>
 </a>
 
-<img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/tony.webp" align="right" width="26%" alt="Portrait of Tony, smiling, with big curly brown hair and a black button-up shirt">
+<img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/tony.webp" align="right" width="26%" alt="Portrait of Tony, smiling, with big curly brown hair and a black button-up shirt">
 
 <h3>
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/hello-small-dark.svg">
-    <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/hello-small-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/hello-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/hello-light.svg" alt="hey, i'm tony">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/hello-small-dark.svg">
+    <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/hello-small-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/hello-dark.svg">
+    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/hello-light.svg" alt="hey, i'm tony">
   </picture>
 </h3>
 
@@ -27,7 +27,7 @@ I'm looking for **full-stack and AI/ML software engineering internships**.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.gagamba.co"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/gagamba.webp" width="100%" alt="The gagamba.co home page"></a>
+      <a href="https://www.gagamba.co"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/gagamba.webp" width="100%" alt="The gagamba.co home page"></a>
       <h3>Gagamba UAS</h3>
       <p>Autonomous drones that clean high-rise windows. With five other developers, I build and lead the work on the site behind the team's President's Innovation Challenge win.</p>
       <p><code>Next.js</code> <code>TypeScript</code> <code>Docker</code></p>
@@ -43,14 +43,14 @@ I'm looking for **full-stack and AI/ML software engineering internships**.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.ocharsoap.co"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/ochar.webp" width="100%" alt="The ochar soap co. home page"></a>
+      <a href="https://www.ocharsoap.co"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/ochar.webp" width="100%" alt="The ochar soap co. home page"></a>
       <h3>ochar soap co.</h3>
       <p>The live store for my family's handmade soap. Stripe webhooks record each order and take sold bars out of stock, and prices are always computed on the server.</p>
       <p><code>Next.js</code> <code>Stripe</code> <code>Supabase</code></p>
       <p><a href="https://www.ocharsoap.co">ocharsoap.co</a> &emsp; <a href="https://github.com/tonytyper/ochar">Code</a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://www.asaofunlv.com"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/assets/asa.webp" width="100%" alt="The ASA of UNLV home page"></a>
+      <a href="https://www.asaofunlv.com"><img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/assets/asa.webp" width="100%" alt="The ASA of UNLV home page"></a>
       <h3>ASA of UNLV</h3>
       <p>The official site of UNLV's Armenian Student Association, with over 200 photos. A command-line tool I wrote uploads them, so the database's secret key never goes near a browser.</p>
       <p><code>Next.js</code> <code>Supabase</code> <code>Node.js</code></p>
@@ -65,8 +65,8 @@ There's also [my portfolio](https://github.com/tonytyper/portfolio), which opens
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/languages-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/languages-light.svg" width="100%" alt="Bar chart of the languages in my pinned repos, with TypeScript the largest">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/languages-dark.svg">
+    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/languages-light.svg" width="100%" alt="Bar chart of the languages in my pinned repos, with TypeScript the largest">
   </picture>
 </p>
 
@@ -84,15 +84,15 @@ There's also [my portfolio](https://github.com/tonytyper/portfolio), which opens
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/contributions-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/contributions-light.svg" width="100%" alt="My contributions over the past year drawn as an elevation profile, with my total, current streak and longest streak">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/contributions-dark.svg">
+    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/contributions-light.svg" width="100%" alt="My contributions over the past year drawn as an elevation profile, with my total, current streak and longest streak">
   </picture>
 </p>
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/skyline-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@bd24c1cbfafb90be5e035b4f0505942b9f042f92/stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution, lit up by a window-cleaning drone. Next to it, my lines of code and commits for the year, and how many of my websites are live">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/skyline-dark.svg">
+    <img src="https://cdn.jsdelivr.net/gh/tonytyper/tonytyper@7731b1bc276b6c0888d0da0bf6215ab4eeaf0552/stats/skyline-light.svg" width="100%" alt="The same year as a city with one floor per contribution, lit up by a window-cleaning drone. Next to it, my lines of code and commits for the year, and how many of my websites are live">
   </picture>
 </p>
 
